@@ -1,0 +1,63 @@
+*.log
+.DS_Store
+.env
+.env.backup
+.env.production
+.phpactor.json
+.phpunit.result.cache
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/node_modules
+/services/whatsapp-bot/node_modules/
+/services/whatsapp-bot/session/
+/services/whatsapp-bot/data/
+/services/whatsapp-bot/.wwebjs_auth/
+/services/whatsapp-bot/.wwebjs_cache/
+/public/build
+/public/fonts-manifest.dev.json
+/public/hot
+/public/storage
+/storage/*.key
+/storage/app/private/whatsapp-bot-token
+/storage/pail
+/vendor
+_ide_helper.php
+Homestead.json
+Homestead.yaml
+Thumbs.db
+
+# Binary files
+cloudflared.exe
+nodejs/
+
+# Cloudflare tunnel (contains credentials)
+.cloudflared/
+
+# Uploaded assets (user-generated)
+storage/app/public/ttd/
+storage/app/private/*.xlsx
+
+# Temp/scratch files
+cookie.txt
+test_pra_monitoring.xlsx
+
+# Database + storage backups
+/BACKUP/
+MARS-backup-*/
+MARS-backup-*.zip
+backup_mars_*.sql
+
+# Python (scripts/)
+__pycache__/
+*.pyc
+
+# Playwright test artifacts
+/test-results/
+/playwright-report/
+/playwright/.cache/

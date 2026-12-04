@@ -1,0 +1,956 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS kustom: JANGAN taruh di @layer components/utilities —
+   Tailwind akan membuang aturan yang selector-nya tidak muncul di content (blade). */
+
+/* SweetAlert2 v11 memakai pembungkus :where() sehingga spesifisitas
+   selector-nya rendah. Karena opsi width/padding juga tidak lagi dikirim
+   inline dari JS, override di bawah cukup memakai selector class biasa
+   tanpa memerlukan !important. Konter berada di atas skala z-index aplikasi
+   (maks z-50) melalui nilai default library (1060), jadi z-index tidak perlu
+   ditimpa. */
+.swal-small {
+    width: 16em;
+    font-size: 0.8rem;
+}
+
+.swal-small-btn {
+    font-size: 0.75rem;
+    padding: 0.4em 1em;
+}
+
+.swal2-popup.swal2-toast {
+    font-size: 13px;
+}
+
+.swal2-popup:not(.swal2-toast) {
+    max-width: 360px;
+    padding: 24px;
+    border-radius: 12px;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-icon {
+    margin: 0 auto 14px;
+    width: 48px;
+    height: 48px;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-title {
+    font-size: 16px;
+    padding: 0;
+    margin-bottom: 8px;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-html-container {
+    font-size: 14px;
+    margin: 0;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-actions {
+    margin-top: 14px;
+    gap: 8px;
+}
+
+.swal2-popup:not(.swal2-toast) .swal2-styled {
+    padding: 8px 20px;
+    font-size: 14px;
+    border-radius: 8px;
+}
+
+/* Toolbar halaman menempel tepat di bawah navbar sticky (h-14) supaya
+   filter/pencarian tidak tertutup navbar saat halaman di-scroll. */
+.mars-mobile-toolbar { top: 3.5rem; }
+
+/* Standar toolbar halaman: judul + filter rata kiri, pencarian/aksi rata kanan. */
+.mars-toolbar-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.mars-filter-select {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: #374151;
+    background-color: #fff;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+}
+
+.mars-filter-select:focus {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 2px #3b82f6;
+}
+
+@media (max-width: 639px) {
+    .mars-toolbar-filters { width: 100%; }
+    .mars-filter-select { flex: 1 1 auto; min-width: 0; }
+}
+
+#fabMenu {
+    transition: opacity 0.3s;
+}
+
+/* Skema warna fungsional tombol MARS (konsisten di seluruh halaman) */
+.btn-blue { background-color: #2563EB; color: #FFFFFF; border: 1px solid #1D4ED8; }
+.btn-blue:hover { background-color: #1D4ED8; }
+.btn-amber { background-color: #FEF3C7; color: #B45309; border: 1px solid #FDE68A; }
+.btn-amber:hover { background-color: #FDE68A; }
+.btn-info { background-color: #DBEAFE; color: #1D4ED8; border: 1px solid #BFDBFE; }
+.btn-info:hover { background-color: #BFDBFE; }
+.btn-red { background-color: #FEE2E2; color: #DC2626; border: 1px solid #FECACA; }
+.btn-red:hover { background-color: #FECACA; }
+.btn-excel { background-color: #ECFDF5; color: #047857; border: 1px solid #A7F3D0; }
+.btn-excel:hover { background-color: #D1FAE5; }
+.btn-pdf { background-color: #F3E8FF; color: #7C3AED; border: 1px solid #E9D5FF; }
+.btn-pdf:hover { background-color: #E9D5FF; }
+.btn-indigo { background-color: #E0E7FF; color: #4338CA; border: 1px solid #C7D2FE; }
+.btn-indigo:hover { background-color: #C7D2FE; }
+.btn-orange { background-color: #FFEDD5; color: #C2410C; border: 1px solid #FED7AA; }
+.btn-orange:hover { background-color: #FED7AA; }
+.btn-green { background-color: #DCFCE7; color: #15803D; border: 1px solid #BBF7D0; }
+.btn-green:hover { background-color: #BBF7D0; }
+.btn-gray-light { background-color: #F3F4F6; color: #374151; border: 1px solid #E5E7EB; }
+.btn-gray-light:hover { background-color: #E5E7EB; }
+.btn-wa { background-color: #25D366; color: #FFFFFF; border: 1px solid #1EBE5B; }
+.btn-wa:hover { background-color: #1EBE5B; }
+
+/* Highlight baris & badge Jadwal Monitoring (Hari Ini & Besok) */
+tr.mars-jadwal-row-today {
+    background-color: #D1FAE5;
+}
+tr.mars-jadwal-row-today:hover {
+    background-color: #A7F3D0;
+}
+tr.mars-jadwal-row-today td {
+    color: #064E3B;
+}
+tr.mars-jadwal-row-tomorrow {
+    background-color: #FEF3C7;
+}
+tr.mars-jadwal-row-tomorrow:hover {
+    background-color: #FDE68A;
+}
+tr.mars-jadwal-row-tomorrow td {
+    color: #78350F;
+}
+.mars-jadwal-badge-today {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    font-weight: 700;
+    background-color: #059669;
+    color: #FFFFFF;
+    border: 1px solid #047857;
+    white-space: nowrap;
+}
+.mars-jadwal-badge-tomorrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.1875rem 0.625rem;
+    border-radius: 9999px;
+    font-size: 0.75rem;
+    line-height: 1.1;
+    font-weight: 700;
+    background-color: #FEF3C7;
+    color: #92400E;
+    border: 1px solid #F59E0B;
+    white-space: nowrap;
+}
+.mars-jadwal-dot-today {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: #A7F3D0;
+    flex-shrink: 0;
+}
+.mars-jadwal-dot-tomorrow {
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background-color: #D97706;
+    flex-shrink: 0;
+}
+
+/* Progress bar standar untuk penilaian kategori monitoring (tanpa inline style) */
+progress.mars-progress {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 100%;
+    height: 0.375rem;
+    border: 0;
+    border-radius: 9999px;
+    background-color: #F3F4F6;
+    overflow: hidden;
+}
+progress.mars-progress::-webkit-progress-bar {
+    background-color: #F3F4F6;
+    border-radius: 9999px;
+}
+progress.mars-progress::-webkit-progress-value {
+    background-color: #3B82F6;
+    border-radius: 9999px;
+    transition: width 200ms ease;
+}
+progress.mars-progress.mars-progress-done::-webkit-progress-value {
+    background-color: #22C55E;
+}
+progress.mars-progress::-moz-progress-bar {
+    background-color: #3B82F6;
+    border-radius: 9999px;
+}
+progress.mars-progress.mars-progress-done::-moz-progress-bar {
+    background-color: #22C55E;
+}
+
+select:not([multiple]):not([size]):not(.mars-select-external-icon) {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%236B7280' stroke-width='2'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.75rem center;
+    background-size: 1rem;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+select:not([multiple]):not([size]):not(.mars-select-external-icon):hover:not(:disabled) {
+    border-color: #9CA3AF;
+}
+
+select:not([multiple]):not([size]):not(.mars-select-external-icon):focus {
+    border-color: #3B82F6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.14);
+}
+
+select:disabled {
+    color: #9CA3AF;
+    background-color: #F3F4F6;
+    cursor: not-allowed;
+}
+
+.mars-ranking-period { width: 190px; }
+.mars-ranking-period select,
+.mars-ranking-excel,
+.mars-ranking-order { min-height: 40px; }
+.mars-ranking-excel { min-width: 108px; }
+.mars-ranking-order { min-width: 172px; white-space: nowrap; }
+
+/* Shared action sizing; color remains controlled by the existing btn-* classes. */
+.mars-toolbar-actions > button,
+.mars-toolbar-actions > a,
+.mars-toolbar-actions > form > button,
+.mars-modal-actions > button,
+.mars-modal-actions > a,
+.mars-modal-actions > form > button {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5rem 0.875rem;
+    border-radius: 0.5rem;
+    line-height: 1.2;
+}
+
+.mars-table-actions { white-space: normal; }
+.mars-table-actions > button:not(.mars-card-menu-toggle),
+.mars-table-actions > a,
+.mars-table-actions > form > button,
+.mars-table-actions > .mars-card-menu-panel > button,
+.mars-table-actions > .mars-card-menu-panel > a,
+.mars-table-actions > .mars-card-menu-panel > form > button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    margin: 0.125rem;
+    padding: 0.35rem 0.625rem;
+    border-radius: 0.5rem;
+    line-height: 1.1;
+}
+
+.mars-report-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.375rem;
+    min-width: max-content;
+}
+.mars-report-actions > button,
+.mars-report-actions > a,
+.mars-report-actions > span,
+.mars-report-actions > form > button {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0.35rem 0.625rem;
+    border-radius: 0.5rem;
+    line-height: 1.1;
+}
+.mars-report-actions > form { display: inline-flex; margin: 0; }
+
+.mars-filter-chips > button,
+.mars-filter-chips > select {
+    display: inline-flex;
+    min-height: 30px;
+    align-items: center;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+}
+
+.mars-icon-action {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border-radius: 0.5rem;
+}
+
+/* Public gerai recap actions and responsive data display. */
+.mars-rekap-account-button,
+.mars-rekap-primary,
+.mars-rekap-back,
+.mars-rekap-download,
+.mars-rekap-modal-actions > button {
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+}
+
+.mars-rekap-account-button { min-width: 40px; }
+.mars-rekap-back {
+    display: inline-flex;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #dbeafe;
+    border-radius: 0.625rem;
+    background: #eff6ff;
+    white-space: nowrap;
+}
+.mars-rekap-table { min-width: 900px; }
+.mars-rekap-page button > svg,
+.mars-rekap-page a > svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+.mars-rekap-page span.flex.items-center.justify-center {
+    width: 2.25rem;
+    height: 2.25rem;
+    flex-shrink: 0;
+}
+.mars-rekap-page span.flex.items-center.justify-center > svg {
+    width: 1.25rem;
+    height: 1.25rem;
+}
+.mars-rekap-zoom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    line-height: 1;
+}
+
+.mars-dashboard-chart-select { min-width: 190px; min-height: 40px; }
+.mars-dashboard-chart-stage { height: 300px; }
+
+.mars-analytics-filter select { min-width: 210px; min-height: 40px; }
+
+/* Heuristic polish: focus visible, smooth scroll, clean scrollbar */
+*:focus-visible{ outline: 2px solid #3B82F6; outline-offset: 2px; }
+html{ scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce){ html{ scroll-behavior: auto; } }
+::-webkit-scrollbar{ width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb{ background: #CBD5E1; border-radius: 9999px; }
+::-webkit-scrollbar-thumb:hover{ background: #94A3B8; }
+
+/* Layout admin (dipindah dari <style> inline di layouts/admin.blade.php). */
+html.mars-modal-open,
+html.mars-modal-open body {
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+[role="dialog"],
+[role="dialog"] .overflow-y-auto,
+.mars-rekap-modal {
+    overscroll-behavior: contain;
+}
+
+#notifDropdown { position: fixed; right: 0.5rem; top: 3.5rem; max-width: calc(100vw - 1rem); z-index: 50; }
+@media (min-width: 640px) {
+    #notifDropdown { position: absolute; right: 0; top: 100%; margin-top: 0.25rem; max-width: none; }
+}
+#fabMenu, #waBtn, .fixed.bottom-6.right-6.z-30, .fixed.bottom-6.right-6.z-40 { right: 2.5rem; }
+@media (min-width: 640px) { #fabMenu, #waBtn, .fixed.bottom-6.right-6.z-30, .fixed.bottom-6.right-6.z-40 { right: 3rem; } }
+@media (min-width: 1024px) { #fabMenu, #waBtn, .fixed.bottom-6.right-6.z-30, .fixed.bottom-6.right-6.z-40 { right: 3.5rem; } }
+
+/* Input pencarian toolbar (toggleSearch): saat terbuka ikut aliran flex/inline
+   dan tidak lagi melayang absolute keluar batas kiri layar di tablet/split-view. */
+.mars-mobile-search > input[data-mars-search] {
+    position: static;
+    margin-right: 0;
+}
+.mars-mobile-search > input[data-mars-search].mars-search-open {
+    width: min(16rem, calc(100vw - 6rem));
+    background-color: #ffffff;
+}
+
+@media (max-width: 1023px) {
+    .mars-mobile-toolbar {
+        flex-wrap: wrap;
+        align-items: center;
+    }
+
+    .mars-mobile-toolbar > .mars-mobile-actions {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+    }
+
+    .mars-mobile-actions > .mars-mobile-search {
+        flex: 1 1 220px;
+        justify-content: flex-start;
+        min-width: 0;
+    }
+
+    .mars-mobile-actions > .mars-mobile-search > input[type="text"],
+    .mars-mobile-actions > .mars-mobile-search > input[type="search"] {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: 40px;
+        margin: 0;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        border: 1px solid #d1d5db;
+        border-radius: 0.5rem;
+        background-color: #ffffff;
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+    .mars-mobile-actions > .mars-mobile-search > input[type="text"] + button,
+    .mars-mobile-actions > .mars-mobile-search > input[type="search"] + button {
+        display: none;
+    }
+}
+
+/* Responsive-only improvements. Desktop styles remain unchanged. */
+@media (max-width: 1023px) {
+    html, body { overflow-x: clip; }
+
+    .mars-sidebar {
+        width: min(16rem, calc(100vw - 2rem));
+        max-width: calc(100vw - 2rem);
+    }
+
+    .mars-content { min-width: 0; }
+
+    .mars-table-medium { min-width: 680px; }
+    .mars-table-wide { min-width: 960px; }
+    .mars-table-extra-wide { min-width: 2600px; }
+    .mars-table-period { min-width: 920px; }
+    .mars-period-poster-cell { min-width: 190px; }
+    .mars-period-actions { min-width: 220px; }
+
+    .mars-ranking-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mars-ranking-controls {
+        display: grid;
+        grid-template-columns: minmax(180px, 1fr) auto auto;
+        width: 100%;
+    }
+
+    .mars-ranking-period { width: 100%; }
+}
+
+@media (max-width: 767px) {
+    .mars-navbar {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        gap: 0.5rem;
+    }
+
+    #navbarMars {
+        flex: 1 1 auto;
+        min-width: 0;
+        font-size: 1rem;
+    }
+
+    #navbarAccountName { display: none; }
+
+    .mars-mobile-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 0.75rem;
+    }
+
+    .mars-mobile-toolbar > :first-child { width: 100%; }
+
+    .mars-mobile-search {
+        display: flex;
+        width: 100%;
+        min-width: 0;
+        flex: 1 1 100%;
+        margin-left: 0;
+    }
+
+    .mars-mobile-search > input[type="text"],
+    .mars-mobile-search > input[type="search"] {
+        position: static;
+        width: 100%;
+        min-width: 0;
+        height: 44px;
+        margin: 0;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        border: 1px solid #d1d5db;
+        opacity: 1;
+        pointer-events: auto;
+        font-size: 16px;
+    }
+
+    .mars-mobile-search > input[type="text"] + button,
+    .mars-mobile-search > input[type="search"] + button { display: none; }
+
+    .mars-mobile-actions {
+        display: flex;
+        width: 100%;
+        flex-wrap: wrap;
+        align-items: stretch;
+        margin-left: 0;
+    }
+
+    .mars-mobile-actions > button,
+    .mars-mobile-actions > a,
+    .mars-mobile-actions > form { flex: 1 1 auto; }
+
+    .mars-mobile-actions > form > button { width: 100%; }
+
+    .mars-modal-actions {
+        display: flex;
+        width: 100%;
+        flex-direction: column-reverse;
+        align-items: stretch;
+        gap: 0.625rem;
+    }
+
+    .mars-modal-actions > button,
+    .mars-modal-actions > a,
+    .mars-modal-actions > form,
+    .mars-modal-actions > form > button { width: 100%; }
+
+    .mars-table-actions { min-width: 112px; }
+    .mars-table-actions > button:not(.mars-card-menu-toggle),
+    .mars-table-actions > a,
+    .mars-table-actions > form > button,
+    .mars-table-actions > .mars-card-menu-panel > button,
+    .mars-table-actions > .mars-card-menu-panel > a,
+    .mars-table-actions > .mars-card-menu-panel > form > button { min-height: 36px; }
+
+    .mars-report-actions { gap: 0.375rem; }
+    .mars-report-actions > button,
+    .mars-report-actions > a,
+    .mars-report-actions > span,
+    .mars-report-actions > form > button { min-height: 36px; }
+
+    .mars-filter-chips > button,
+    .mars-filter-chips > select { min-height: 36px; }
+
+    .mars-icon-action { width: 44px; height: 44px; }
+
+    .mars-mobile-form-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mars-mobile-form-row > form:first-child { width: 100%; }
+    .mars-mobile-form-row > button { min-height: 44px; }
+
+    .mars-mobile-single-grid { grid-template-columns: minmax(0, 1fr); }
+    .mars-mobile-stack { flex-direction: column; }
+    .mars-mobile-stack > * { width: 100%; }
+
+    .mars-mobile-split {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .mars-mobile-split-end {
+        width: 100%;
+        text-align: left;
+    }
+
+    .mars-ranking-controls {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        gap: 0.625rem;
+    }
+
+    .mars-ranking-period { grid-column: 1 / -1; }
+    .mars-ranking-period select,
+    .mars-ranking-excel,
+    .mars-ranking-order {
+        width: 100%;
+        min-width: 0;
+        min-height: 44px;
+    }
+
+    .mars-ranking-excel,
+    .mars-ranking-order {
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+        font-size: 0.8125rem;
+    }
+
+    .mars-content input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .mars-content select,
+    .mars-content textarea { font-size: 16px; }
+
+    .mars-pagination {
+        justify-content: flex-start;
+        max-width: 100%;
+        overflow-x: auto;
+        padding: 0.25rem 0.125rem;
+        scrollbar-width: thin;
+    }
+
+    [id$="Modal"].fixed {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 0.75rem;
+        overscroll-behavior: contain;
+    }
+
+    [id$="Modal"].fixed > .relative.bg-white {
+        width: 100%;
+        max-height: calc(100dvh - 1.5rem);
+        margin: 0;
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+
+    #fabMenu,
+    #waBtn,
+    .fixed.bottom-6.right-6.z-40 {
+        right: max(1rem, env(safe-area-inset-right));
+        bottom: max(1rem, env(safe-area-inset-bottom));
+    }
+
+    .mars-content { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+
+    .mars-rekap-page input,
+    .mars-rekap-page select { min-height: 44px; font-size: 16px; }
+
+    .mars-rekap-account-button,
+    .mars-rekap-primary,
+    .mars-rekap-back,
+    .mars-rekap-download,
+    .mars-rekap-modal-actions > button { min-height: 44px; }
+
+    .mars-rekap-account-button { width: 44px; padding: 0; }
+    .mars-rekap-result-header { align-items: flex-start; flex-wrap: wrap; }
+    .mars-rekap-back { width: 100%; margin-left: 0; margin-top: 0.5rem; }
+    .mars-rekap-download { width: 100%; }
+
+    .mars-rekap-modal {
+        align-items: flex-start;
+        overflow-y: auto;
+        padding: 1rem;
+    }
+
+    .mars-rekap-modal > .relative.bg-white {
+        max-height: calc(100dvh - 2rem);
+        margin: auto 0;
+        overflow-y: auto;
+        padding: 1.25rem;
+    }
+
+    .mars-rekap-modal-actions { flex-direction: column-reverse; gap: 0.625rem; }
+    .mars-rekap-modal-actions > button { width: 100%; }
+    .mars-rekap-zoom { width: 44px; height: 44px; }
+
+    .mars-dashboard-chart-card { padding: 1rem; }
+    .mars-dashboard-chart-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+    .mars-dashboard-chart-select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+    .mars-dashboard-chart-stage { height: 380px; }
+
+    .mars-analytics-page > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .mars-analytics-header { gap: 0.75rem; }
+    .mars-analytics-header h1 { font-size: 1.25rem; line-height: 1.75rem; }
+    .mars-analytics-filter { display: block; width: 100%; }
+    .mars-analytics-filter label { display: block; margin-bottom: 0.375rem; }
+    .mars-analytics-filter select { width: 100%; min-width: 0; min-height: 44px; font-size: 16px; }
+
+    .mars-analytics-stat-grid,
+    .mars-analytics-overview-grid,
+    .mars-analytics-change-grid,
+    .mars-analytics-ranking-grid,
+    #petugasGrid { gap: 0.625rem; }
+
+    .mars-analytics-stat-card { padding: 0.75rem 0.875rem; }
+    .mars-analytics-stat-card p[id] { margin-top: 0.125rem; font-size: 1.5rem; line-height: 1.75rem; }
+    .mars-analytics-stat-card > div:last-child { width: 2.25rem; height: 2.25rem; }
+    .mars-analytics-stat-card > div:last-child svg { width: 1.125rem; height: 1.125rem; }
+
+    .mars-analytics-overview-grid > div,
+    .mars-analytics-change-grid > div,
+    .mars-analytics-ranking-grid > div,
+    .mars-analytics-petugas-card,
+    .mars-analytics-trend-card { padding: 0.875rem; }
+
+    .mars-analytics-grade-card { min-height: 220px; }
+    .mars-analytics-change-grid .grid { gap: 0.375rem; }
+    .mars-analytics-change-grid .grid > div { padding-left: 0.25rem; padding-right: 0.25rem; }
+
+    .mars-analytics-table { min-width: 680px; }
+    .mars-analytics-trend-scroll { margin-right: -1rem; padding-right: 1rem; }
+    .mars-analytics-trend-stage { width: 760px; min-width: 760px; height: 360px; }
+}
+
+@media (max-width: 639px) {
+    #buatLaporanWrapper > button {
+        width: 2.5rem;
+        height: 2.5rem;
+        justify-content: center;
+        padding: 0;
+    }
+
+    .mars-create-label { display: none; }
+
+    .swal2-popup:not(.swal2-toast) {
+        width: calc(100vw - 2rem);
+        max-width: calc(100vw - 2rem);
+        padding: 1.25rem;
+    }
+
+    .mars-rekap-header-inner { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .mars-rekap-header-inner > img { width: 2.5rem; height: 2.5rem; object-fit: contain; }
+    .mars-rekap-page main { padding: 1rem; }
+    .mars-rekap-page main > div { border-radius: 0.875rem; }
+}
+
+@media (max-width: 420px) {
+    .mars-rekap-header-inner p { display: none; }
+}
+
+/* Menu titik 3 (⋮) untuk aksi kartu mobile: di desktop (>=768px) tombol toggle
+   disembunyikan dan panel dirender inline seperti biasa. */
+.mars-card-menu-toggle {
+    display: none;
+}
+
+.mars-card-menu-panel {
+    display: contents;
+}
+
+/* Tabel → kartu ringkas 2 kolom di mobile (<768px).
+   Pakai: tambahkan class .mars-table-cards pada <table> dan
+   data-label="Judul Kolom" pada setiap <td>. Tandai kolom sekunder
+   dengan data-card-hide agar tidak tampil di kartu. */
+@media (max-width: 767px) {
+    .overflow-x-auto:has(table.mars-table-cards) {
+        overflow: visible;
+    }
+
+    table.mars-table-cards {
+        display: block;
+        width: 100%;
+        min-width: 0;
+        table-layout: auto;
+    }
+
+    .mars-table-cards thead { display: none; }
+    .mars-table-cards tbody { display: block; }
+
+    .mars-table-cards tr {
+        position: relative;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.3rem 0.75rem;
+        align-items: start;
+        margin: 0 0 0.5rem;
+        padding: 0.625rem 0.75rem;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        background-color: #ffffff;
+    }
+
+    .mars-table-cards tr.mars-card-has-menu {
+        padding-right: 2.375rem;
+    }
+
+    .mars-table-cards tr.mars-card-row-open {
+        z-index: 30;
+    }
+
+    .mars-table-cards tr:last-child { margin-bottom: 0; }
+    .mars-table-cards tr.hidden { display: none; }
+    .mars-table-cards tr.mars-jadwal-row-today {
+        background-color: #ECFDF5;
+        border-color: #6EE7B7;
+    }
+    .mars-table-cards tr.mars-jadwal-row-tomorrow {
+        background-color: #FFFBEB;
+        border-color: #FCD34D;
+    }
+
+    .mars-table-cards td {
+        display: block;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        padding: 0.125rem 0;
+        border: 0;
+        text-align: left;
+        white-space: normal;
+        overflow-wrap: anywhere;
+    }
+
+    .mars-table-cards td::before {
+        content: attr(data-label);
+        display: block;
+        margin-bottom: 0.0625rem;
+        font-size: 0.625rem;
+        line-height: 1.15;
+        font-weight: 600;
+        letter-spacing: 0.025em;
+        text-transform: uppercase;
+        color: #9ca3af;
+    }
+
+    .mars-table-cards td[data-card-hide],
+    .mars-table-cards td[data-card-empty-action] {
+        display: none;
+    }
+
+    .mars-table-cards td:not([data-label])::before { content: none; }
+
+    .mars-table-cards td[data-label="Uraian"],
+    .mars-table-cards td[data-label="Poster"],
+    .mars-table-cards td.mars-period-poster-cell {
+        grid-column: 1 / -1;
+    }
+
+    .mars-table-cards td[colspan] {
+        grid-column: 1 / -1;
+        padding: 1.25rem 0;
+        text-align: center;
+    }
+
+    .mars-table-cards td[colspan]::before { content: none; }
+
+    .mars-table-cards td.mars-table-actions,
+    .mars-table-cards td[data-label="Aksi"] {
+        position: absolute;
+        top: 0.45rem;
+        right: 0.45rem;
+        width: auto;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        z-index: 20;
+        display: block;
+        text-align: right;
+    }
+
+    .mars-table-cards td.mars-table-actions::before,
+    .mars-table-cards td[data-label="Aksi"]::before {
+        content: none;
+        display: none;
+    }
+
+    .mars-table-cards .mars-card-menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.875rem;
+        height: 1.875rem;
+        min-height: 0;
+        padding: 0;
+        margin: 0;
+        border-radius: 0.5rem;
+        color: #374151;
+        background-color: #f3f4f6;
+        border: 1px solid #d1d5db;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .mars-table-cards .mars-card-menu-toggle:hover,
+    .mars-table-cards .mars-card-menu-open > .mars-card-menu-toggle {
+        background-color: #e5e7eb;
+        color: #111827;
+    }
+
+    .mars-card-menu-panel {
+        display: none;
+        position: absolute;
+        top: calc(100% + 0.25rem);
+        right: 0;
+        z-index: 30;
+        min-width: 9rem;
+        padding: 0.375rem;
+        background-color: #ffffff;
+        border: 1px solid #e5e7eb;
+        border-radius: 0.75rem;
+        box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+    }
+
+    .mars-card-menu-open > .mars-card-menu-panel {
+        display: flex;
+    }
+
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.25rem;
+        width: 100%;
+    }
+
+    .mars-table-cards .mars-card-menu-panel > button,
+    .mars-table-cards .mars-card-menu-panel > a,
+    .mars-table-cards .mars-card-menu-panel > form,
+    .mars-table-cards .mars-card-menu-panel > form > button,
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions > button,
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions > a,
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions > span,
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions > form,
+    .mars-table-cards .mars-card-menu-panel .mars-report-actions > form > button {
+        width: 100%;
+        min-height: 32px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 0.5rem;
+        padding: 0.375rem 0.625rem;
+        margin: 0;
+        white-space: nowrap;
+    }
+}
+
