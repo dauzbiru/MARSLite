@@ -21,7 +21,8 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request)
     {
-        $user = User::where('username', $request->username)->first();
+        $username = mb_strtolower(trim((string) $request->username));
+        $user = User::whereRaw('LOWER(username) = ?', [$username])->first();
 
         if (! $user || ! Hash::check($request->password, $user->password)) {
             return back()->withErrors(['username' => 'Username atau password salah.'])->withInput($request->only('username'));
