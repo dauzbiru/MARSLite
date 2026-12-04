@@ -8,6 +8,7 @@ use App\Models\ReMonitoringReport;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\Storage;
 
 class PrimarySyncClient
@@ -63,13 +64,18 @@ class PrimarySyncClient
                     continue;
                 }
 
+                $allowedColumns = array_flip(Schema::getColumnListing($table));
+
                 // Hapus baris yang sudah tidak ada di server utama agar referensi bersih,
                 // lalu upsert dengan ID asli dari server utama.
                 $ids = array_column($rows, 'id');
                 DB::table($table)->whereNotIn('id', $ids)->delete();
 
                 foreach (array_chunk($rows, 200) as $chunk) {
-                    $normalized = array_map(fn ($row) => $this->normalizeRow((array) $row), $chunk);
+                    $normalized = array_map(
+                        fn ($row) => $this->normalizeRow(array_intersect_key((array) $row, $allowedColumns)),
+                        $chunk
+                    );
                     DB::table($table)->upsert($normalized, ['id']);
                 }
             }
