@@ -5,17 +5,12 @@
 @section('content')
 @php
     $readOnlyDetail = auth()->user()->isReadOnly();
-    $waBotEnabled = in_array($prefix, ['monitoring', 'pra-monitoring', 're-monitoring'], true);
     $waTypeLabel = match ($prefix) {
         'pra-monitoring' => 'Pra Monitoring',
         're-monitoring' => 'Re Monitoring',
         default => 'Monitoring',
     };
-    $reportListUrl = match ($prefix) {
-        'pra-monitoring' => '/report/pra-monitoring',
-        're-monitoring' => '/report/re-monitoring',
-        default => '/report/monitoring',
-    };
+    $reportListUrl = route('sync.index');
     $reportPermModule = match ($prefix) {
         'pra-monitoring' => 'report_pra_monitoring',
         're-monitoring' => 'report_re_monitoring',
@@ -27,18 +22,26 @@
 <x-layout.page-header
     :title="$report->gerai->kode_gerai . ' - ' . $report->gerai->nama_gerai"
     :back-url="$reportListUrl"
-    :back-label="'Laporan ' . $waTypeLabel"
-    current-label="Detail Laporan"
+    back-label="Riwayat & Sync"
+    :current-label="'Detail Laporan ' . $waTypeLabel"
 >
-    @if($report->is_pairing)
-        <x-slot:titleSuffix>
+    <x-slot:titleSuffix>
+        @if($report->is_pairing)
             <x-ui.badge variant="neutral">Pairing</x-ui.badge>
-        </x-slot:titleSuffix>
-    @endif
+        @endif
+        @if ($report->synced_at)
+            <x-ui.badge variant="success">Tersinkron</x-ui.badge>
+        @else
+            <x-ui.badge variant="warning">Belum Sync</x-ui.badge>
+        @endif
+    </x-slot:titleSuffix>
+    @unless ($readOnlyDetail)
+        @include('monitoring.partials.show-actions')
+    @endunless
 </x-layout.page-header>
 
 @if (! $readOnlyDetail)
-<div class="bg-white rounded-xl shadow-md overflow-hidden mb-4">
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
     <div class="px-4 sm:px-6 py-3 border-b border-gray-200 bg-gray-50">
         <h3 class="text-sm font-semibold text-gray-700">Informasi Laporan</h3>
     </div>
@@ -105,7 +108,7 @@
     </div>
 </div>
 
-<div class="bg-white rounded-xl shadow-md overflow-hidden mb-4">
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
     <div class="px-4 sm:px-6 py-3 border-b border-gray-200 bg-gray-50">
         <h3 class="text-sm font-semibold text-gray-700">Total Nilai</h3>
     </div>
@@ -120,7 +123,7 @@
 
 @if (! $readOnlyDetail)
 @forelse ($filteredCategories as $cat)
-    <div class="bg-white rounded-xl shadow-md overflow-hidden mb-4">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
         <div class="px-4 sm:px-6 py-3 border-b border-gray-200 bg-gray-50">
             <h3 class="text-sm font-semibold text-gray-700">{{ $cat->name }}</h3>
         </div>

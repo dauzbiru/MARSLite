@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - MARS</title>
+    <title>Login - MARSLite</title>
     <link rel="icon" type="image/png" href="/images/biru-favicon.png?v=5">
     <link rel="shortcut icon" href="/favicon.ico?v=5">
     <link rel="stylesheet" href="{{ asset('build/app.css') }}?v={{ filemtime(public_path('build/app.css')) }}">
@@ -12,9 +12,12 @@
     <div class="w-full max-w-md">
         <div class="bg-white rounded-2xl shadow-sm overflow-hidden border border-gray-200">
             <div class="px-8 pt-8 pb-6 text-center border-b border-gray-100 bg-white">
-                <img src="/images/logo.png" alt="MARS" class="h-14 w-auto mx-auto mb-3">
-                <h1 class="text-xl font-bold text-gray-900 tracking-tight">Masuk ke MARS</h1>
-                <p class="text-sm text-gray-500 mt-1">Monitoring Assessment and Reporting System</p>
+                <img src="/images/logo.png" alt="MARSLite" class="h-14 w-auto mx-auto mb-3">
+                <div class="inline-flex items-center gap-2">
+                    <h1 class="text-xl font-bold text-gray-900 tracking-tight">Masuk ke MARSLite</h1>
+                    <span class="inline-flex items-center rounded-md bg-amber-50 px-2 py-0.5 text-xs font-medium text-amber-700 ring-1 ring-inset ring-amber-600/20">Cadangan</span>
+                </div>
+                <p class="text-sm text-gray-500 mt-1">Formulir Cadangan Monitoring, Pra-Monitoring &amp; Re-Monitoring</p>
             </div>
             <div class="p-8">
                 @if($errors->any() && !$errors->has('username') && !$errors->has('password'))
@@ -58,10 +61,10 @@
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
                     </button>
                 </form>
-                <p class="text-center text-xs text-gray-400 mt-6">Gunakan akun yang diberikan administrator</p>
+                <p class="text-center text-xs text-gray-400 mt-6">Gunakan akun MARS utama yang sudah tersinkron</p>
             </div>
         </div>
-        <p class="text-center text-xs text-gray-400 mt-6">&copy; 2026 MARS — Monitoring Assessment and Reporting System</p>
+        <p class="text-center text-xs text-gray-400 mt-6">&copy; 2026 MARSLite — Server Cadangan MARS</p>
     </div>
     <script>
     function togglePw(){

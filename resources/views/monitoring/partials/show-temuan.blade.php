@@ -1,5 +1,5 @@
 @if ($report->major || $report->minor)
-    <div class="bg-white rounded-xl shadow-md overflow-hidden mb-4">
+    <div class="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-4">
         <div class="px-4 sm:px-6 py-3 border-b border-gray-200 bg-gray-50">
             <h3 class="text-sm font-semibold text-gray-700">{{ $prefix === 'evaluasi' ? 'Temuan Evaluasi' : ($prefix === 'pra-monitoring' ? 'Temuan Pra-Monitoring' : ($prefix === 're-monitoring' ? 'Temuan Re-Monitoring' : 'Temuan Monitoring')) }}</h3>
         </div>

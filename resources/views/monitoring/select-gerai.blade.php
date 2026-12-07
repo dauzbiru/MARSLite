@@ -3,8 +3,8 @@
 @section('title', 'Buat Laporan - Pilih Gerai')
 
 @section('content')
-<div class="bg-white rounded-xl shadow-md">
-    <div class="mars-mobile-toolbar sticky top-0 bg-white z-20 px-4 sm:px-6 py-4 border-b border-gray-200 flex items-center justify-between gap-3">
+<div class="bg-white rounded-xl border border-gray-200 shadow-sm">
+    <div class="mars-mobile-toolbar sticky top-14 bg-white z-20 px-4 sm:px-6 py-4 border-b border-gray-200 rounded-t-xl flex items-center justify-between gap-3">
         <div class="flex items-center gap-2">
             <h2 class="text-base sm:text-lg font-semibold text-gray-800">Buat {{ $prefix === 'pra-monitoring' ? 'Pra-Monitoring' : ($prefix === 're-monitoring' ? 'Re-Monitoring' : ($prefix === 'evaluasi' ? 'Evaluasi' : 'Monitoring')) }}</h2>
             @if ($prefix === 'monitoring' || $prefix === 'pra-monitoring')
