@@ -13,6 +13,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
 
 /**
  * Menangani pemilihan gerai, form check-in, transaksi check-in, dan inisialisasi hasil penilaian.
@@ -83,6 +84,13 @@ class MonitoringCheckinService
                 })
                 ->whereNotNull('periode_label')
                 ->pluck('periode_label')
+                ->merge(
+                    Schema::hasTable('synced_monitoring_periods')
+                        ? DB::table('synced_monitoring_periods')
+                            ->where('gerai_id', $gerai->id)
+                            ->pluck('periode_label')
+                        : collect()
+                )
                 ->unique()
                 ->values()
                 ->toArray()
@@ -90,7 +98,7 @@ class MonitoringCheckinService
 
         return view('monitoring.checkin', compact('gerai', 'periods', 'existingPeriods') + [
             'prefix' => $config->prefix,
-            'tomtomKey' => '',
+            'tomtomKey' => (string) (Setting::getApiKey('tomtom_api_key', 'services.tomtom.key') ?? ''),
         ]);
     }
 
@@ -133,6 +141,13 @@ class MonitoringCheckinService
                     ->whereNotNull('submit_at')
                     ->lockForUpdate()
                     ->exists();
+
+                if (! $duplicate && $config->type === 'monitoring' && Schema::hasTable('synced_monitoring_periods')) {
+                    $duplicate = DB::table('synced_monitoring_periods')
+                        ->where('gerai_id', $gerai->id)
+                        ->where('periode_label', $data['periode_label'])
+                        ->exists();
+                }
 
                 if ($duplicate) {
                     return ['duplicate' => true];

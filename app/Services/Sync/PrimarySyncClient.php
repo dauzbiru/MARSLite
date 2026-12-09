@@ -5,6 +5,7 @@ namespace App\Services\Sync;
 use App\Models\MonitoringReport;
 use App\Models\PraMonitoringReport;
 use App\Models\ReMonitoringReport;
+use App\Models\Setting;
 use Illuminate\Http\Client\PendingRequest;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
@@ -77,6 +78,28 @@ class PrimarySyncClient
                         $chunk
                     );
                     DB::table($table)->upsert($normalized, ['id']);
+                }
+            }
+
+            if (Schema::hasTable('synced_monitoring_periods') && array_key_exists('existing_monitoring_periods', $data)) {
+                $existingPeriods = $data['existing_monitoring_periods'] ?? [];
+                $counts['existing_monitoring_periods'] = count($existingPeriods);
+                DB::table('synced_monitoring_periods')->delete();
+
+                $periodRows = [];
+                foreach ($existingPeriods as $row) {
+                    $geraiId = (int) ($row['gerai_id'] ?? 0);
+                    $label = trim((string) ($row['periode_label'] ?? ''));
+                    if ($geraiId > 0 && $label !== '') {
+                        $periodRows[] = [
+                            'gerai_id' => $geraiId,
+                            'periode_label' => $label,
+                        ];
+                    }
+                }
+
+                foreach (array_chunk($periodRows, 400) as $chunk) {
+                    DB::table('synced_monitoring_periods')->insertOrIgnore($chunk);
                 }
             }
         });
@@ -218,7 +241,7 @@ class PrimarySyncClient
 
     private function token(): string
     {
-        return (string) config('services.mars_primary.token', '');
+        return (string) (Setting::getApiKey('mars_sync_token', 'services.mars_primary.token') ?? '');
     }
 
     /**

@@ -4,6 +4,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\PraMonitoringController;
 use App\Http\Controllers\ReMonitoringController;
+use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SyncController;
 use App\Http\Controllers\TemuanGeraiController;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/sync/ping', [SyncController::class, 'ping'])->name('sync.ping');
     Route::post('/sync/pull', [SyncController::class, 'pullMaster'])->name('sync.pull');
     Route::post('/sync/push', [SyncController::class, 'pushReports'])->name('sync.push');
+
+    // Pengaturan API Key (Admin)
+    Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
+    Route::post('/settings/api-key', [SettingsController::class, 'saveApiKey'])->name('settings.save-key');
+    Route::post('/settings/api-key/delete', [SettingsController::class, 'deleteApiKey'])->name('settings.delete-key');
 
     // Temuan Gerai per-laporan
     Route::get('/temuan-gerai/foto/{photo}', [TemuanGeraiController::class, 'foto']);
