@@ -34,8 +34,21 @@
                             <td class="px-4 py-3 text-sm text-right text-gray-900 tabular-nums whitespace-nowrap">{{ $report->nilai ?? '-' }} <span class="text-gray-500">({{ $report->grade ?? '-' }})</span></td>
                             <td class="px-4 py-3 text-sm text-gray-500 tabular-nums whitespace-nowrap">{{ $report->submit_at?->format('d/m/Y H:i') }}</td>
                             <td class="px-4 py-3 text-center">@include('sync.partials.status-badge', ['report' => $report])</td>
-                            <td class="px-4 py-3 text-right">
-                                <x-ui.button :href="url('/' . $report->prefix . '/' . $report->id)" variant="secondary" size="sm">Detail</x-ui.button>
+                            <td class="px-4 py-3 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center justify-end gap-1.5">
+                                    <x-ui.button :href="url('/' . $report->prefix . '/' . $report->id)" variant="secondary" size="sm">Detail</x-ui.button>
+                                    <form method="POST" action="{{ url('/' . $report->prefix . '/' . $report->id) }}"
+                                        onsubmit="var f = this; showConfirm('Hapus laporan {{ $report->kode_gerai }} ({{ $report->type_label }}) dari MARSLite?', function () { f.submit(); }); return false;">
+                                        @csrf
+                                        @method('DELETE')
+                                        <input type="hidden" name="_from" value="sync">
+                                        <button type="submit" aria-label="Hapus laporan"
+                                            class="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium rounded-lg text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer">
+                                            <x-ui.icon name="trash" class="w-3.5 h-3.5 shrink-0" />
+                                            Hapus
+                                        </button>
+                                    </form>
+                                </div>
                             </td>
                         </tr>
                     @endforeach
@@ -46,17 +59,28 @@
         {{-- Mobile --}}
         <ul class="md:hidden divide-y divide-gray-100">
             @foreach ($reports as $report)
-                <li>
-                    <a href="{{ url('/' . $report->prefix . '/' . $report->id) }}" class="block px-4 py-3 hover:bg-gray-50">
-                        <div class="flex items-start justify-between gap-3">
-                            <div class="min-w-0">
-                                <p class="text-sm font-medium text-gray-900 truncate">{{ $report->kode_gerai }} · {{ $report->gerai_name }}</p>
-                                <p class="text-xs text-gray-500 mt-0.5">{{ $report->type_label }} · {{ $report->petugas }}</p>
-                                <p class="text-xs text-gray-500 mt-0.5 tabular-nums">{{ $report->submit_at?->format('d/m/Y H:i') }} · Nilai {{ $report->nilai ?? '-' }} ({{ $report->grade ?? '-' }})</p>
-                            </div>
-                            <div class="shrink-0">@include('sync.partials.status-badge', ['report' => $report])</div>
+                <li class="px-4 py-3 hover:bg-gray-50">
+                    <div class="flex items-start justify-between gap-3">
+                        <a href="{{ url('/' . $report->prefix . '/' . $report->id) }}" class="min-w-0 flex-1">
+                            <p class="text-sm font-medium text-gray-900 truncate">{{ $report->kode_gerai }} · {{ $report->gerai_name }}</p>
+                            <p class="text-xs text-gray-500 mt-0.5">{{ $report->type_label }} · {{ $report->petugas }}</p>
+                            <p class="text-xs text-gray-500 mt-0.5 tabular-nums">{{ $report->submit_at?->format('d/m/Y H:i') }} · Nilai {{ $report->nilai ?? '-' }} ({{ $report->grade ?? '-' }})</p>
+                        </a>
+                        <div class="shrink-0 flex flex-col items-end gap-2">
+                            @include('sync.partials.status-badge', ['report' => $report])
+                            <form method="POST" action="{{ url('/' . $report->prefix . '/' . $report->id) }}"
+                                onsubmit="var f = this; showConfirm('Hapus laporan {{ $report->kode_gerai }} ({{ $report->type_label }}) dari MARSLite?', function () { f.submit(); }); return false;">
+                                @csrf
+                                @method('DELETE')
+                                <input type="hidden" name="_from" value="sync">
+                                <button type="submit" aria-label="Hapus laporan"
+                                    class="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium rounded-lg text-red-600 bg-red-50 hover:bg-red-100 border border-red-200 transition-colors cursor-pointer">
+                                    <x-ui.icon name="trash" class="w-3.5 h-3.5 shrink-0" />
+                                    Hapus
+                                </button>
+                            </form>
                         </div>
-                    </a>
+                    </div>
                 </li>
             @endforeach
         </ul>

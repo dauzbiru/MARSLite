@@ -152,9 +152,12 @@ class MonitoringTemuanService
 
         Cache::forget('existing_period_labels');
 
-        $redirect = $request->input('_from') === 'list'
-            ? $config->reportListRoute
-            : "/{$config->prefix}";
+        $from = (string) $request->input('_from', '');
+        $redirect = match ($from) {
+            'sync', 'detail' => route('sync.index'),
+            'list' => $config->reportListRoute,
+            default => "/{$config->prefix}",
+        };
 
         return redirect($redirect)->with('success', 'Laporan berhasil dihapus.');
     }

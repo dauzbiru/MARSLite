@@ -28,6 +28,8 @@
         @endif
 
         @unless ($isAssessmentPage)
+            @include('layouts.partials.notif-dropdown')
+
             <div class="relative" id="buatLaporanWrapper">
                 <button type="button" onclick="toggleBuatLaporan()" aria-label="Buat laporan"
                     class="flex items-center gap-1.5 px-3 py-1.5 text-sm font-medium rounded-lg bg-blue-600 text-white hover:bg-blue-700 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500/40">
