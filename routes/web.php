@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\PraMonitoringController;
@@ -30,6 +31,10 @@ Route::middleware('auth')->group(function () {
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::post('/settings/api-key', [SettingsController::class, 'saveApiKey'])->name('settings.save-key');
     Route::post('/settings/api-key/delete', [SettingsController::class, 'deleteApiKey'])->name('settings.delete-key');
+
+    // AI Cek Typo & Lengkapi Temuan
+    Route::post('/ai/check-typo', [AiController::class, 'checkTypo'])->middleware('throttle:20,1');
+    Route::post('/ai/complete-findings', [AiController::class, 'completeFindings'])->middleware('throttle:20,1');
 
     // Temuan Gerai per-laporan
     Route::get('/temuan-gerai/foto/{photo}', [TemuanGeraiController::class, 'foto']);

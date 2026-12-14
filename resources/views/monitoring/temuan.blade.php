@@ -95,7 +95,11 @@
                 </div>
                 @endif
                 <div>
-                    <label for="peringatanAwal" class="block text-xs font-medium text-gray-500 mb-1">Peringatan Awal</label>
+                    <div class="flex items-center gap-2 mb-1">
+                        <label for="peringatanAwal" class="text-xs font-medium text-gray-500">Peringatan Awal</label>
+                        <button type="button" id="btnCekTypo" onclick="cekTypo()" class="text-[10px] font-medium text-gray-700 bg-white border border-gray-300 rounded px-1.5 py-0.5 hover:bg-gray-50 cursor-pointer transition-colors">Lengkapi &amp; Cek Typo</button>
+                        <span id="typoSpinner" class="hidden text-[10px] text-gray-500">AI memproses, mohon tunggu 3–10 detik...</span>
+                    </div>
                     <textarea name="peringatan_awal" id="peringatanAwal" rows="3" class="w-full px-3 py-2 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" oninput="autoGrow(this)">{{ old('peringatan_awal', $report->peringatan_awal ?? '') }}</textarea>
                 </div>
                 <div>

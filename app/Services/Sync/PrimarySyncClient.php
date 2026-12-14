@@ -52,6 +52,7 @@ class PrimarySyncClient
             'semester_periods',
             'penjelasan_formulir',
             'pgs',
+            'ai_finding_standards',
         ];
 
         $counts = [];
