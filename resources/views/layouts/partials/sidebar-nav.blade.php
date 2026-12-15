@@ -20,7 +20,7 @@
     @endif
 </x-layout.sidebar-link>
 
-@if (auth()->user()?->isAdmin())
+@if (auth()->user()?->isSuperAdmin())
 <p class="px-3 pt-4 pb-1 text-xs font-semibold text-gray-400 uppercase tracking-wider">Pengaturan</p>
 
 <x-layout.sidebar-link href="{{ route('settings.index') }}" icon="cog" :active="request()->is('settings*')">

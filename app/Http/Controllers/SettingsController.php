@@ -14,7 +14,7 @@ class SettingsController extends Controller
 {
     public function index(Request $request): View
     {
-        abort_unless($request->user()?->isAdmin(), 403);
+        abort_unless($request->user()?->isSuperAdmin(), 403);
 
         $stored = Setting::whereIn('key', Setting::ENCRYPTED_API_KEYS)
             ->pluck('value', 'key')
