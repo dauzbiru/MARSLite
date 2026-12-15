@@ -32,6 +32,10 @@ class AuthController extends Controller
             return back()->withErrors(['username' => 'Akun ini telah dinonaktifkan.'])->withInput($request->only('username'));
         }
 
+        if (! $user->canAccessMarsLite()) {
+            return back()->withErrors(['username' => 'Akses ditolak: hanya Super Admin, Admin, dan Guest yang dapat menggunakan MARSLite.'])->withInput($request->only('username'));
+        }
+
         if (Hash::needsRehash($user->password)) {
             $user->update(['password' => Hash::make($request->password)]);
         }

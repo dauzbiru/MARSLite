@@ -17,7 +17,14 @@ class User extends Authenticatable
     /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
+    public const ALLOWED_MARSLITE_ROLES = ['superadmin', 'admin', 'guest'];
+
     protected $fillable = ['name', 'username', 'password', 'role', 'permissions', 'is_active'];
+
+    public function canAccessMarsLite(): bool
+    {
+        return in_array($this->role, self::ALLOWED_MARSLITE_ROLES, true);
+    }
 
     public function isSuperAdmin(): bool
     {

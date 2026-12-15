@@ -49,11 +49,15 @@ class LayoutComposer
 
     private function pendingSyncCount(): int
     {
+        $user = auth()->user();
+        $isAdmin = (bool) $user?->isAdmin();
         $total = 0;
+
         foreach (self::MODEL_MAP as $modelClass) {
             $total += $modelClass::withoutGlobalScopes()
                 ->whereNotNull('submit_at')
                 ->whereNull('synced_at')
+                ->when(! $isAdmin, fn ($q) => $q->where('user_id', $user->id))
                 ->count();
         }
 

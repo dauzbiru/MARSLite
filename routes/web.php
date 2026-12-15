@@ -8,6 +8,7 @@ use App\Http\Controllers\ReMonitoringController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\SyncController;
 use App\Http\Controllers\TemuanGeraiController;
+use App\Http\Middleware\EnsureAllowedMarsLiteRole;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -21,7 +22,7 @@ Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
 Route::post('/login', [AuthController::class, 'login'])->name('login.post');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', EnsureAllowedMarsLiteRole::class])->group(function () {
     Route::get('/sync', [SyncController::class, 'index'])->name('sync.index');
     Route::post('/sync/ping', [SyncController::class, 'ping'])->name('sync.ping');
     Route::post('/sync/pull', [SyncController::class, 'pullMaster'])->name('sync.pull');

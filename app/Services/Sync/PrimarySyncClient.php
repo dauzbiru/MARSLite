@@ -113,7 +113,7 @@ class PrimarySyncClient
      *
      * @return array{synced: int, failed: int, errors: array<int, string>}
      */
-    public function pushPendingReports(): array
+    public function pushPendingReports(?int $onlyUserId = null): array
     {
         $targets = [
             'monitoring' => MonitoringReport::withoutGlobalScope('no_pairing'),
@@ -128,6 +128,7 @@ class PrimarySyncClient
         foreach ($targets as $reportType => $query) {
             $reports = $query->whereNotNull('submit_at')
                 ->whereNull('synced_at')
+                ->when($onlyUserId !== null, fn ($q) => $q->where('user_id', $onlyUserId))
                 ->with(['results', 'temuanGeraiBlocks.photos'])
                 ->orderBy('id')
                 ->get();

@@ -49,10 +49,11 @@ class SyncController extends Controller
         }
     }
 
-    public function pushReports(PrimarySyncClient $client): RedirectResponse
+    public function pushReports(Request $request, PrimarySyncClient $client): RedirectResponse
     {
         try {
-            $result = $client->pushPendingReports();
+            $onlyUserId = $request->user()?->isAdmin() ? null : $request->user()?->id;
+            $result = $client->pushPendingReports($onlyUserId);
             if ($result['failed'] > 0) {
                 return back()->with('warning', "Terkirim: {$result['synced']}, gagal: {$result['failed']}.\n".implode("\n", $result['errors']));
             }
