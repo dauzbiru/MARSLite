@@ -4,6 +4,12 @@
 @endphp
 <div id="fabMenu" class="fixed bottom-6 right-6 z-30 flex flex-col items-center gap-3">
     <div id="fabActions" class="flex flex-col items-center gap-3 transition-all duration-200 ease-in-out opacity-0 scale-0 pointer-events-none">
+        <button type="button" onclick="showPdfModal(); closeFab()" aria-label="Download PDF Laporan Sementara"
+            class="w-12 h-12 bg-white hover:bg-gray-50 text-red-600 border border-gray-200 rounded-full shadow-lg flex items-center justify-center relative cursor-pointer transition-colors">
+            <x-ui.icon name="document-download" class="w-5 h-5" />
+            <span class="absolute right-full mr-3 bg-gray-800 text-white text-xs px-2 py-1 rounded whitespace-nowrap">PDF</span>
+        </button>
+
         <button type="button" onclick="showWaModal(); closeFab()" aria-label="Kirim via WhatsApp"
             class="w-12 h-12 bg-emerald-600 hover:bg-emerald-700 text-white rounded-full shadow-lg flex items-center justify-center relative cursor-pointer transition-colors">
             <x-ui.icon name="whatsapp" class="w-5 h-5" />
@@ -77,6 +83,13 @@
 </x-ui.modal>
 @endif
 
+<x-ui.modal id="pdfModal" title="Download PDF Laporan Sementara" subtitle="Apakah laporan ini perlu ditandai sebagai revisi?" maxWidth="max-w-sm" onClose="closePdfModal()">
+    <x-slot:footer>
+        <x-ui.button type="button" variant="secondary" onclick="downloadPdf(1)">Revisi</x-ui.button>
+        <x-ui.button type="button" variant="primary" onclick="downloadPdf(0)">Tidak Revisi</x-ui.button>
+    </x-slot:footer>
+</x-ui.modal>
+
 <x-ui.modal id="waModal" title="Kirim via WhatsApp" subtitle="Cari gerai/PG atau ketik nomor tujuan untuk membuka tautan WhatsApp." maxWidth="max-w-sm" onClose="closeWaModal()">
     <div class="relative mb-3">
         <label for="waSearch" class="sr-only">Cari gerai atau PG</label>
@@ -129,7 +142,7 @@
         'geraiName' => $report->gerai->kode_gerai . ' - ' . $report->gerai->nama_gerai,
         'tgl' => $report->checkin_at->format('d-m-Y'),
         'prefixTitle' => ucfirst(str_replace('-', ' ', $prefix)),
-        'pdfUrl' => '',
+        'pdfUrl' => "/{$prefix}/{$report->id}/pdf",
         'waBotEnabled' => false,
         'waTypeLabel' => $waTypeLabel,
         'waBotStatusUrl' => '',

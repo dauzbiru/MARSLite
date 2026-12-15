@@ -66,6 +66,7 @@ Route::middleware('auth')->group(function () {
         Route::get("/{$prefix}/{report}/temuan", [$controller, 'temuanForm']);
         Route::post("/{$prefix}/{report}/temuan", [$controller, 'saveTemuan']);
         Route::get("/{$prefix}/{report}", [$controller, 'show']);
+        Route::get("/{$prefix}/{report}/pdf", [$controller, 'pdf']);
         Route::put("/{$prefix}/{report}/info", [$controller, 'updateInfo']);
         Route::delete("/{$prefix}/{report}", [$controller, 'destroy']);
     }

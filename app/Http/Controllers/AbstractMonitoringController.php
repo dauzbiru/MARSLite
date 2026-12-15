@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Gerai;
 use App\Services\Monitoring\MonitoringAssessmentService;
 use App\Services\Monitoring\MonitoringCheckinService;
+use App\Services\Monitoring\MonitoringExportPdfService;
 use App\Services\Monitoring\MonitoringTemuanService;
 use App\Services\Monitoring\ReportTypeConfig;
 use Illuminate\Http\Request;
@@ -83,6 +84,11 @@ abstract class AbstractMonitoringController extends Controller
     public function show($id, MonitoringAssessmentService $assessment)
     {
         return $assessment->show($this->config(), $id);
+    }
+
+    public function pdf($id, Request $request, MonitoringExportPdfService $exportPdf)
+    {
+        return $exportPdf->pdf($this->config(), $id, $request);
     }
 
     public function updateInfo(UpdateMonitoringInfoRequest $request, $id, MonitoringTemuanService $temuan)
